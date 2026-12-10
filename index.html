@@ -132,6 +132,12 @@ html.mc-art,html.mc-art *{cursor:url(mascot/cur-art.png) 24 24,auto!important}
 html.mc-story,html.mc-story *{cursor:url(mascot/cur-story.png) 24 24,auto!important}
 html.mc-design .sils .bub,html.mc-art .sils .bub,html.mc-story .sils .bub{opacity:0;transition:opacity .2s}
 .fch{grid-template-columns:86px minmax(0,1fr)!important}.fring{width:86px!important;height:86px!important;padding:3px!important}.fring img,.fring .av{width:80px!important;height:80px!important;border:0!important}
+html.mcj,html.mcj *{cursor:none!important}
+#mcur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+#mcur img{display:block;width:44px;height:44px;margin:-22px 0 0 -22px;transform-origin:50% 80%;animation:mcWob 1.6s ease-in-out infinite,mcGlow 2s ease-in-out infinite}
+@keyframes mcWob{0%,100%{rotate:-10deg}50%{rotate:10deg}}
+@keyframes mcGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,214,90,.75)) drop-shadow(0 0 8px rgba(255,214,90,.45))}50%{filter:drop-shadow(0 0 6px rgba(255,236,150,1)) drop-shadow(0 0 16px rgba(255,200,60,.7))}}
+@media (prefers-reduced-motion:reduce){#mcur img{animation:none;filter:drop-shadow(0 0 5px rgba(255,214,90,.8))}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -732,8 +738,11 @@ const flOut=l=>{[...l.children].forEach(e=>e.classList.add('out'));setTimeout(()
 const flSpawn=sil=>{if(RMO)return;const m=sil.dataset.m,band=sil.closest('.hero-band');if(!band)return;const l=flLayer(band);if(l.dataset.m===m&&l.querySelector('.fl:not(.out)'))return;flOut(l);l.dataset.m=m;const br=band.getBoundingClientRect(),sr=sil.getBoundingClientRect(),cx=sr.left-br.left+sr.width/2,cy=sr.top-br.top+sr.height*.45;
  FLI[m].concat(FLI[m]).forEach((k,i)=>{const im=new Image(),sz=34+Math.random()*30,x=br.width*(.03+Math.random()*.94),y=br.height*(.06+Math.random()*.86);im.onerror=()=>im.remove();im.src=ICO(k);im.alt='';im.className='fl';im.style.cssText=`width:${sz}px;height:${sz}px;left:${cx-sz/2}px;top:${cy-sz/2}px;transition-delay:${i*35}ms;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*-3}s`;l.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.transform=`translate(${x-cx}px,${y-cy}px) rotate(${Math.round(Math.random()*50-25)}deg)`;im.style.opacity='.5'}))})};
 const flHide=()=>{const l=document.querySelector('.hero-band .floats');if(l){l.dataset.m='';flOut(l)}};
-const setCur=m=>{document.documentElement.classList.remove('mc-design','mc-art','mc-story');if(m)document.documentElement.classList.add('mc-'+m);try{localStorage.setItem('xmads-cursor',m||'')}catch(e){}};
-try{const c0=localStorage.getItem('xmads-cursor');if(c0&&FLI[c0])document.documentElement.classList.add('mc-'+c0)}catch(e){}
+const FINE=window.matchMedia&&matchMedia('(pointer:fine)').matches;let MC=null;
+const mcEl=()=>{if(!MC){MC=document.createElement('div');MC.id='mcur';MC.setAttribute('aria-hidden','true');MC.innerHTML='<img alt="">';document.body.appendChild(MC);document.addEventListener('mousemove',e=>{MC.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;MC.style.opacity='1'},{passive:true});document.addEventListener('mouseleave',()=>{MC.style.opacity='0'})}return MC};
+const applyCur=m=>{if(!FINE)return;const r=document.documentElement;if(!m){r.classList.remove('mcj');MC&&(MC.style.display='none');return}const el=mcEl();el.querySelector('img').src='mascot/mc-'+m+'.png';el.style.display='';r.classList.add('mcj')};
+const setCur=m=>{document.documentElement.classList.remove('mc-design','mc-art','mc-story');if(m)document.documentElement.classList.add('mc-'+m);applyCur(m);try{localStorage.setItem('xmads-cursor',m||'')}catch(e){}};
+try{const c0=localStorage.getItem('xmads-cursor');if(c0&&FLI[c0]){document.documentElement.classList.add('mc-'+c0);applyCur(c0)}}catch(e){}
 const mDesel=()=>{if(!MSEL)return;MSEL=null;document.querySelectorAll('.mbub').forEach(e=>e.remove());document.querySelectorAll('.sil.sel').forEach(e=>e.classList.remove('sel'));flHide()};
 const mSel=sil=>{const m=sil.dataset.m;if(MSEL===m){mDesel();return}mDesel();MSEL=m;sil.classList.add('sel');setCur(m);flSpawn(sil);const t=MMSG[m];const P0=sil.parentElement.getBoundingClientRect(),R0=sil.getBoundingClientRect();sil.parentElement.insertAdjacentHTML('beforeend',`<span class="mbub" role="status" style="left:${R0.left-P0.left+R0.width/2}px;top:${R0.top-P0.top+R0.height*.08}px"><span>${t[0]}</span><a href="${t[2]}">${t[1]} →</a></span>`)};
 document.addEventListener('mouseover',e=>{const s=e.target.closest&&e.target.closest('.hero-band .sil');if(s&&!s.contains(e.relatedTarget))flSpawn(s)});
