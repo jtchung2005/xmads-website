@@ -113,6 +113,8 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .exprog+.exprog{border-top:1px solid rgba(0,0,0,.05)}
 .ep-story .epn,.ep-story .crumb,.ep-story .crumb a,.ep-art .epn,.ep-art .crumb,.ep-art .crumb a{color:inherit!important}.ep-story .eph{border-color:rgba(255,255,255,.2)}
 .reels{grid-auto-columns:calc((100% - 28px)/3)!important}.rs,.rsw{max-width:900px}@media(max-width:600px){.reels{grid-auto-columns:70%!important}}
+.box header{padding:0!important;display:block!important}.bxt{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 0;cursor:pointer}.bxt:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:16px}.bxt h3{margin:0;font-size:18px}.bxt>span:first-child{display:grid;gap:2px}
+.bxc{flex:none;margin-left:4px;transition:transform .2s;align-self:center}.box.open .bxc{transform:rotate(180deg)}.box:not(.open){padding-bottom:6px}.box:not(.open) .bxt:hover h3{color:var(--acc)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -571,6 +573,7 @@ const cById=(p,id)=>{for(const g of RULES[p].groups){const c=g.c.find(x=>x.id===
 let plP='design',plQ='',plOpen=false,CHK={design:{},art:{},story:{}},ME={name:'',dept:''};
 try{const s=JSON.parse(localStorage.getItem('xmads-check')||'null');if(s&&s.CHK){CHK=Object.assign(CHK,s.CHK);ME=Object.assign(ME,s.ME||{})}for(const p in CHK)for(const id in CHK[p]){const v=CHK[p][id];if(typeof v==='number')CHK[p][id]={d:v,s:0}}}catch(e){}
 const st=(p,id)=>CHK[p][id]||{d:0,s:0};
+const BXO=new Set();
 const plSave=()=>{try{localStorage.setItem('xmads-check',JSON.stringify({CHK,ME}))}catch(e){}};
 const isOpen=(p,c)=>OPEN[p]&&OPEN[p].has(nrm(c.n));
 function plCheck(p,mode){const R=RULES[p],L=[];R.groups.forEach(g=>g.c.forEach(c=>{const v=st(p,c.id);for(let i=0;i<v.d;i++)L.push({c,g,s:'d'});if(mode!=='d')for(let i=0;i<v.s;i++)L.push({c,g,s:'s'})}));
@@ -593,8 +596,8 @@ function plRender(){const el=document.getElementById('plBody');if(!el)return;con
  const miss=C=>C.items.filter(i=>i.ok===false).map(i=>`${i.name}還差 ${i.need} ${i.unit}`).join('、');
  const nD=B.D.L.length,nS=B.A.L.length-nD;
  const boxes=R.groups.map(g=>{const it=B.items.find(i=>i.k===g.k),cs=g.c.filter(c=>(!q||c.n.includes(q)||c.u.includes(q))&&(!plOpen||isOpen(p,c)));
-  return `<section class="box bx-${g.k[0]}"><header><div><h3>${g.name}</h3><span class="small mut">${ruleText(g.rule)}</span></div><div class="bxs">${ico(it.d.ok)}<span>${haveTxt(it)}</span></div></header>${bar2(it)}
-  <div class="cks">${cs.map(c=>{const v=st(p,c.id),cls=v.d?' on':v.s?' plan':'';return `<div class="ck${cls}"><span class="ckn">${esc(c.n)}<small>${c.cr} 學分｜${esc(c.u)}${c.rep?'｜可累計 4 次':''}</small>${isOpen(p,c)?'<span class="open">115A 有開</span>':''}</span>${c.rep?`<div class="reps">${nsel(c.id,'d',v.d,'已修')}${nsel(c.id,'s',v.s,'預排')}</div>`:seg(c.id,v)}</div>`}).join('')||'<p class="small mut" style="padding:8px">沒有符合篩選的課程</p>'}</div></section>`}).join('');
+  const bk=p+':'+g.k,op=BXO.has(bk)||!!q;return `<section class="box bx-${g.k[0]}${op?' open':''}"><header><button class="bxt" type="button" data-bx="${bk}" aria-expanded="${op}"><span><h3>${g.name}</h3><span class="small mut">${ruleText(g.rule)}・${g.c.length} 門課</span></span><span class="bxs">${ico(it.d.ok)}<span>${haveTxt(it)}</span><svg class="bxc" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button></header>${bar2(it)}
+  <div class="cks"${op?'':' hidden'}>${cs.map(c=>{const v=st(p,c.id),cls=v.d?' on':v.s?' plan':'';return `<div class="ck${cls}"><span class="ckn">${esc(c.n)}<small>${c.cr} 學分｜${esc(c.u)}${c.rep?'｜可累計 4 次':''}</small>${isOpen(p,c)?'<span class="open">115A 有開</span>':''}</span>${c.rep?`<div class="reps">${nsel(c.id,'d',v.d,'已修')}${nsel(c.id,'s',v.s,'預排')}</div>`:seg(c.id,v)}</div>`}).join('')||'<p class="small mut" style="padding:8px">沒有符合篩選的課程</p>'}</div></section>`}).join('');
  const vD=B.D.ok,vA=B.A.ok;
  el.innerHTML=`<div class="pltop"><div class="verdict ${vD?'ok':vA?'mid':'no'}"><div class="vrow"><span class="vlab">目前已修畢</span><b class="${vD?'g':'r'}">${vD?'✓ 已符合修畢標準':'尚未符合'}</b><span class="small">${vD?`可申請於畢業證書加註「${PN[p].name}」跨域專長。`:nD?esc(miss(B.D)):'尚未標記已修畢的課程'}</span></div><div class="vrow"><span class="vlab">加上預排後</span><b class="${vA?'g':'r'}">${!nS?'—':vA?'✓ 預排修完即符合':'仍未符合'}</b><span class="small">${!nS?'尚未預排課程':vA?'照預排修完就能達到修畢標準。':esc(miss(B.A))}</span></div>
  <div class="rules">${B.items.map(i=>`<div class="rl${i.total?' tot':''}"><div class="rlh"><span>${ico(i.d.ok)}${i.name}</span><span class="small mut">${i.txt}</span><b>${haveTxt(i)}</b></div>${bar2(i)}</div>`).join('')}</div>
@@ -696,6 +699,7 @@ document.addEventListener('keydown',e=>{if(WM){if(e.key==='Escape')wBack();else 
 addEventListener('hashchange',()=>lbClose());
 let RSI=0;document.addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const n=REELS.length;RSI=(RSI+ +b.dataset.rs+n)%n;document.querySelectorAll('.rs').forEach((x,i)=>{x.hidden=i!==RSI;if(i===RSI)x.querySelector('.reels').scrollLeft=0});document.getElementById('rsname').textContent=REELS[RSI].name;document.getElementById('rsdesc').textContent=REELS[RSI].desc;document.getElementById('rscount').textContent=`${RSI+1} / ${n}`});
 const TOP=document.querySelector('.top'),HB=TOP.querySelector('.hb');const hbSet=o=>{TOP.classList.toggle('open',o);HB.setAttribute('aria-expanded',o);HB.setAttribute('aria-label',o?'關閉選單':'開啟選單')};HB.addEventListener('click',()=>hbSet(!TOP.classList.contains('open')));nav.addEventListener('click',e=>{if(e.target.closest('a'))hbSet(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TOP.classList.contains('open')){hbSet(false);HB.focus()}});document.addEventListener('click',e=>{if(TOP.classList.contains('open')&&!e.target.closest('.top'))hbSet(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bx]');if(!b)return;const k=b.dataset.bx,box=b.closest('.box'),o=!BXO.has(k);o?BXO.add(k):BXO.delete(k);box.classList.toggle('open',o);b.setAttribute('aria-expanded',o);box.querySelector('.cks').hidden=!o});
 addEventListener('hashchange',route);route();
 }
 </script>
