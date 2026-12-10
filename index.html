@@ -30,6 +30,18 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}td.n{text-align:end;white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.nav{align-items:center}.nav>a,.ddt{position:relative;border-radius:0!important;gap:4px}
+.nav>a:hover,.ddt:hover,.dd:hover>.ddt{color:var(--acc);background:none}
+.nav>a[aria-current=page],.ddt.on{font-weight:700}
+.nav>a[aria-current=page]::after,.ddt.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--acc)}
+.ddt.on::after{right:24px}
+.dd{position:relative;flex:none}.ca{transition:rotate .2s}.dd:hover .ca,.dd:focus-within .ca{rotate:180deg}
+.ddm{position:absolute;top:100%;left:0;min-width:180px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;display:grid;opacity:0;visibility:hidden;translate:0 6px;transition:opacity .18s,translate .18s,visibility .18s;z-index:30}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;translate:0 0}
+.ddm a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;white-space:nowrap}
+.ddm a:hover{background:#f7f7f7;color:var(--acc)}
+.ddm a[aria-current=page]{font-weight:700;color:var(--acc)}
+@media(max-width:1100px){.dd.flat,.dd.flat .ddm{display:contents}.dd.flat .ddm{opacity:1;visibility:visible;translate:none}.dd.flat>.ddt{display:none}.dd.flat .ddm a{flex:none;padding:8px 12px;min-height:44px;display:flex;align-items:center;position:relative}.dd.flat .ddm a[aria-current=page]{color:inherit}.dd.flat .ddm a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--acc)}.dd:not(.flat) .ddm,.ca{display:none}.ddt.on::after{right:12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -42,13 +54,18 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .logo svg{flex:none}.wm{display:flex;flex-direction:column;line-height:1.1}.wm b{font:900 21px/1 Archivo,"Noto Sans TC",sans-serif;letter-spacing:.02em}.wm small{font-size:11px;font-weight:700;letter-spacing:.08em;margin-top:3px}
 .nav{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
 .nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:flex;align-items:center}
-.nav a:hover{background:#f4f1ec}.nav a[aria-current=page]{font-weight:700;background:var(--warm);box-shadow:inset 0 0 0 1px #f3d3b0}
+
 @media(max-width:1100px){.top .wrap{flex-wrap:wrap;gap:0;padding-top:8px}.nav{margin-inline-start:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);width:calc(100% + 2*max(5vw,16px))}.nav::-webkit-scrollbar{display:none}.nav a{flex:none;white-space:nowrap}}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#home" aria-label="X·MADS 人藝社院創作類跨域學程 首頁"><img src="logo.png" alt="" width="44" height="44" style="border-radius:8px;flex:none"><span class="wm"><b>X·MADS</b><small>NYCU 人藝社院創作類跨域學程</small></span></a>
 <nav class="nav" id="nav">
-<a href="#about">關於我們</a><a href="#programs">學程介紹</a><a href="#apply">修讀申請</a><a href="#courses">課程資訊</a><a href="#planner">修課規劃</a><a href="#news">最新消息</a><a href="#exhibition">線上展</a><a href="#faculty">師資陣容</a><a href="#contact">聯絡我們</a>
+<a href="#about">關於我們</a>
+<div class="dd"><a class="ddt" href="#programs" aria-haspopup="true">學程介紹<svg class="ca" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="ddm"><a href="#programs">三學程總覽</a><a href="#design">設計與創新科技</a><a href="#art">藝術與音樂</a><a href="#story">說故事與多媒體</a></div></div>
+<div class="dd flat"><a class="ddt" href="#apply" aria-haspopup="true">修課指南<svg class="ca" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="ddm"><a href="#apply">修讀申請</a><a href="#courses">課程資訊</a><a href="#planner">修課規劃</a></div></div>
+<a href="#news">最新消息</a>
+<div class="dd"><a class="ddt" href="#exhibition" aria-haspopup="true">線上展<svg class="ca" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="ddm"><a href="#exhibition">當期展覽</a><a href="#works">作品列表</a><a href="#archive">歷屆展覽</a></div></div>
+<a href="#faculty">師資陣容</a><a href="#contact">聯絡我們</a>
 </nav></div></header>
 
 <style>
@@ -532,12 +549,12 @@ function route(){let h=location.hash.slice(1)||'home',html,m;
  else if(m=h.match(/^exhibition-(\d{4})$/))html=EX[m[1]]?V.exhibition(+m[1]):V.archive(),h='exhibition';
  else html=(V[h]||V.home)();
  app.innerHTML=html;const top=sec[h]||h;
- nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')==='#'+top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ nav.querySelectorAll('a').forEach(a=>{const t=a.getAttribute('href').slice(1),inMenu=!!a.closest('.ddm');if(a.classList.contains('ddt'))return;if(inMenu?t===h:t===top)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});nav.querySelectorAll('.dd').forEach(d=>d.querySelector('.ddt').classList.toggle('on',!!d.querySelector('.ddm [aria-current]')));document.activeElement?.closest?.('#nav')&&document.activeElement.blur();
  if(document.getElementById('wlist'))wlist();
  if(document.getElementById('plBody'))plRender();
  if(document.getElementById('flist'))flist();
  if(document.getElementById('clist'))clist();
- nav.querySelector('[aria-current]')?.scrollIntoView({inline:'nearest',block:'nearest'});window.scrollTo(0,0)}
+ nav.querySelector('[aria-current]:not(.dd:not(.flat) *)')?.scrollIntoView({inline:'nearest',block:'nearest'});window.scrollTo(0,0)}
 app.addEventListener('click',e=>{const a=e.target.closest('a[data-prog],a[data-year],a[data-adv],a[data-course]');if(a){wP=a.dataset.prog||'all';wY=a.dataset.year||'all';wM='all';wQ=a.dataset.adv||'';wC=a.dataset.course||'all';if(location.hash==='#works'){e.preventDefault();route()}return}
  const b=e.target.closest('.chip[data-v]');if(!b)return;const g=b.parentElement.id,v=b.dataset.v;
  if(g==='cf'){cP=v;b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));clist();return}else if(g==='nk')nK=v;else if(g==='ff'||g==='fs'){g==='ff'?fP=v:fS=v;b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));flist();return}else if(g==='wp'){wP=v;if(wC!=='all'&&CS.find(o=>o.c===wC).p!==v&&v!=='all')wC='all'}
