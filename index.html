@@ -43,6 +43,19 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .ddm a[aria-current=page]{font-weight:700;color:var(--acc)}
 @media(max-width:1100px){.dd.flat,.dd.flat .ddm{display:contents}.dd.flat .ddm{opacity:1;visibility:visible;translate:none}.dd.flat>.ddt{display:none}.dd.flat .ddm a{flex:none;padding:8px 12px;min-height:44px;display:flex;align-items:center;position:relative}.dd.flat .ddm a[aria-current=page]{color:inherit}.dd.flat .ddm a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--acc)}.dd:not(.flat) .ddm,.ca{display:none}.ddt.on::after{right:12px}}
 .aig{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#7a5a00;background:#fff4c7;border-radius:8px;padding:6px 12px;margin:12px 0 0}.aig::before{content:"AI";font:800 11px/1 "Open Sans",sans-serif;color:#fff;background:#7a5a00;border-radius:4px;padding:3px 5px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.flip{perspective:1200px;height:360px;cursor:pointer;border-radius:20px;outline-offset:4px}
+.fin{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .fin{transform:rotateY(180deg)}@media(hover:hover){.flip:hover .fin{transform:rotateY(180deg)}}
+.ff,.fb{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px;display:flex;flex-direction:column;overflow:hidden}
+.ff{color:#fff}.fp-design .ff{background:#fdc723;color:#3d2a14}.fp-art .ff{background:#de3813}.fp-story .ff{background:#674309}
+.ff h3{margin:4px 0 0;font-size:24px;font-weight:900;line-height:1.25}.fen{font:800 13px "Open Sans",sans-serif;letter-spacing:.04em;opacity:.85}
+.ff img{position:absolute;right:16px;bottom:16px;height:62%;width:auto;max-width:70%;object-fit:contain;object-position:bottom right}
+.fp-story .ff img{filter:drop-shadow(2px 0 0 #fee8cf) drop-shadow(-2px 0 0 #fee8cf) drop-shadow(0 2px 0 #fee8cf) drop-shadow(0 -2px 0 #fee8cf)}
+.fhint{margin-top:auto;font-size:13px;font-weight:700;opacity:.85;position:relative;z-index:1}
+.fb{transform:rotateY(180deg);background:#f7f7f7;color:var(--ink)}.fb h3{margin:0 0 12px;font-size:20px;font-weight:900}
+.fp-design .fb h3{color:#8a6a00}.fp-art .fb h3{color:#b02c0e}.fp-story .fb h3{color:#674309}
+.fb dl{margin:0;display:grid;gap:2px}.fb dt{font-size:13px;color:var(--mut);margin-top:8px}.fb dd{margin:0;font-weight:700}.fb .btn{margin-top:auto;align-self:flex-start}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -368,10 +381,7 @@ V.home=()=>`<section class="band hero-band"><div class="sils" aria-hidden="true"
 const newsItem=n=>`<li><a href="#news-${n.id}"><time datetime="${n.d}"><small>${n.d.slice(0,4)}</small><b>${n.d.slice(5).replace('-','.')}</b></time><span class="ntag">${n.k}</span><span><span class="ti">${n.t}</span><span class="chips" style="gap:6px;margin-top:6px">${n.p.map(tag).join('')}</span></span></a></li>`;
 
 V.about=()=>head('關於我們','<a href="#home">首頁</a> / 關於我們','X·MADS 是人藝社院創作類跨域學程的共同品牌，統籌三個學程，協助學生在本科系之外，有系統地培養第二專長。')+
-`<section class="band"><div class="wrap"><h2>三學程總覽</h2><div class="scroll"><table class="stack"><thead><tr><th style="width:80px">吉祥物</th><th>學程</th><th>核心關鍵字</th><th>適合誰</th><th>成果形式</th></tr></thead><tbody>
-<tr><td><img src="mascot/design.png" alt="" style="height:64px;width:auto;display:block"></td><td><a href="#design">${tag('design')}</a></td><td>設計思考、互動、原型</td><td>想把點子做成產品或服務的人</td><td>原型、互動裝置、App</td></tr>
-<tr><td><img src="mascot/story.png" alt="" style="height:64px;width:auto;display:block"></td><td><a href="#story">${tag('story')}</a></td><td>敘事、影像、聲音</td><td>喜歡寫故事、拍片、做內容的人</td><td>影片、聲音作品、互動敘事</td></tr>
-<tr><td><img src="mascot/art.png" alt="" style="height:64px;width:auto;display:block"></td><td><a href="#art">${tag('art')}</a></td><td>創作、聆賞、展演</td><td>想認真學藝術或音樂的人</td><td>畫作、音樂、展演</td></tr></tbody></table></div>
+`<section class="band"><div class="wrap"><h2>三學程總覽</h2><p class="mut" style="margin:-4px 0 18px">把滑鼠移到卡片上（手機點一下）翻面看看。</p><div class="flips">${[['design','設計思考、互動、原型','想把點子做成產品或服務的人','原型、互動裝置、App'],['art','創作、聆賞、展演','想認真學藝術或音樂的人','畫作、音樂、展演'],['story','敘事、影像、聲音','喜歡寫故事、拍片、做內容的人','影片、聲音作品、互動敘事']].map(([id,k,w,o])=>{const p=PN[id];return `<div class="flip fp-${id}" tabindex="0" role="button" aria-pressed="false" aria-label="${p.name}：翻面看學程重點"><div class="fin"><div class="ff"><span class="fen">${p.en}</span><h3>${p.name}</h3><img src="mascot/${id}.png" alt="" loading="lazy"><span class="fhint">翻面 ↻</span></div><div class="fb"><h3>${p.name}</h3><dl><dt>核心關鍵字</dt><dd>${k}</dd><dt>適合誰</dt><dd>${w}</dd><dt>成果形式</dt><dd>${o}</dd></dl><a class="btn" href="#${id}" tabindex="-1">學程介紹</a></div></div></div>`}).join('')}</div>
 <div class="facts" style="margin-top:20px"><div class="fact"><b>3</b>個創作類跨域學程</div><div class="fact"><b>28／30</b>學分（設計、藝術 28；說故事 30）</div><div class="fact"><b>加註</b>畢業證書加註跨域專長</div><div class="fact"><b>每年</b>聯合成果展＋線上展</div></div>
 <p class="sample" style="margin-top:10px">學分與證書加註依學校跨域學程實施辦法，以官方公告為準。</p></div></section>
 <section class="band" style="border-top:1px solid var(--line)"><div class="wrap">${sh('Video','學程介紹影片')}<div class="vids">${P.map(p=>`<div>${vid(p.id)}<h3>${p.name}</h3></div>`).join('')}</div></div></section>
@@ -564,6 +574,8 @@ app.addEventListener('change',e=>{const t=e.target;if(t.id==='np'){nP=t.value;co
 app.addEventListener('input',e=>{if(e.target.id==='wq'){wQ=e.target.value;wlist()}if(e.target.id==='fq'){fQ=e.target.value;flist()}if(e.target.id==='cq'){cQ=e.target.value;clist()}});
 app.addEventListener('submit',e=>{if(e.target.id!=='cform')return;e.preventDefault();document.getElementById('cmsg').textContent='這是原型頁面，表單不會真的送出；正式版可串接 Google 表單或學校信箱。'});
 document.addEventListener('click',e=>{const a=e.target.closest('a.reel[data-yt]');if(!a||!CAN_EMBED||a.classList.contains('on'))return;e.preventDefault();document.querySelectorAll('a.reel.on').forEach(o=>{o.classList.remove('on');o.querySelector('iframe')?.remove()});a.classList.add('on');a.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="${a.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`)});
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f||e.target.closest('a'))return;const on=f.classList.toggle('on');f.setAttribute('aria-pressed',on);f.querySelector('.fb .btn').tabIndex=on?0:-1});
+document.addEventListener('keydown',e=>{const f=e.target.closest?.('.flip');if(f&&e.target===f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.click()}});
 addEventListener('hashchange',route);route();
 }
 </script>
