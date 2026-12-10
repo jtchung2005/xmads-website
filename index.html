@@ -52,7 +52,7 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 </nav></div></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(380px,46vw,520px);gap:clamp(20px,4vw,56px);align-items:center}
 .hero .fig{min-height:0}
 .kicker{font-weight:700;color:var(--acc);margin-bottom:8px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -192,7 +192,8 @@ footer h3{font-size:15px}footer a{display:block;text-decoration:none;color:var(-
 .page-h{overflow:hidden}
 .hero-band>.wrap,.page-h>.wrap{position:relative;z-index:1}
 .page-h .sil{right:5%;bottom:clamp(40px,5vw,70px);width:clamp(140px,20vw,260px);height:clamp(150px,21vw,270px)}
-@media(max-width:900px){.sil{z-index:0;pointer-events:none}.sil .col{display:none}}@media(max-width:600px){.page-h .sil{right:-20px;width:120px;height:130px;opacity:.6}.hero-band .sil{opacity:.6}}
+@media(max-width:900px){.sil{z-index:0;pointer-events:none}.sil .col{display:none}}@media(max-width:900px){.hero-band .sil:nth-of-type(2){display:none}.hero-band .sil{opacity:.7}}@media(max-width:600px){.hero-band .sil{display:none}.hero{min-height:0}}@media(max-width:600px){.page-h .sil{right:-20px;width:120px;height:130px;opacity:.6}.hero-band .sil{opacity:.6}}
+.hero-band .wrap>div{max-width:min(620px,58%)}@media(max-width:900px){.hero-band .wrap>div{max-width:none}}
 .hero-band{background:var(--warm);position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px);clip-path:ellipse(150% 100% at 50% 0)}
 .hero h1{color:var(--acc);font-size:clamp(32px,4.6vw,54px);font-weight:900;line-height:1.35;margin-bottom:18px}
 .h1s{display:block;font-size:.62em;white-space:nowrap;margin-bottom:6px;color:var(--ink)}
@@ -317,7 +318,7 @@ const head=(t,crumb,lead)=>`<section class="band page-h">${(k=>`<span class="sil
 const venn=`<img src="logo.png" alt="X·MADS NYCU 人藝社院創作類跨域學程 識別" width="540" height="540" style="width:100%;max-width:520px;height:auto;display:block;margin-inline:auto;border-radius:24px">`;
 
 const V={};
-V.home=()=>`<section class="band hero-band"><span class="sil" style="left:-46px;bottom:-24px;width:200px;height:170px;transform:rotate(8deg)"><img src="mascot/sil-story.png" alt=""><img class="col" src="mascot/story.png" alt=""></span><span class="sil" style="left:43%;top:28px;width:110px;height:160px;transform:rotate(-10deg)"><img src="mascot/sil-art.png" alt=""><img class="col" src="mascot/art.png" alt=""></span><span class="sil" style="right:1%;bottom:46px;width:150px;height:170px;transform:rotate(6deg)"><img src="mascot/sil-design.png" alt=""><img class="col" src="mascot/design.png" alt=""></span><div class="wrap hero"><div><h1><span class="h1s">人藝社院創作類跨域學程</span>離開本科系一步，<br>看見更大的世界！</h1><p class="tagline">Design, Art &amp; Story — beyond your major.</p><div class="chips" style="gap:14px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div><div class="fig">${venn}</div></div></section>
+V.home=()=>`<section class="band hero-band"><span class="sil" style="right:17%;bottom:-6px;width:300px;height:250px;transform:rotate(4deg)"><img src="mascot/sil-story.png" alt=""><img class="col" src="mascot/story.png" alt=""></span><span class="sil" style="right:38%;top:40px;width:170px;height:240px;transform:rotate(-8deg)"><img src="mascot/sil-art.png" alt=""><img class="col" src="mascot/art.png" alt=""></span><span class="sil" style="right:4%;top:60px;width:220px;height:250px;transform:rotate(7deg)"><img src="mascot/sil-design.png" alt=""><img class="col" src="mascot/design.png" alt=""></span><div class="wrap hero"><div><h1><span class="h1s">人藝社院創作類跨域學程</span>離開本科系一步，<br>看見更大的世界！</h1><p class="tagline">Design, Art &amp; Story — beyond your major.</p><div class="chips" style="gap:14px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div></div></section>
 <section class="band"><div class="wrap">${sh('Programs','三個創作類跨域學程','<a class="btn" href="#programs">學程介紹</a>')}<div class="grid g3">${P.map(p=>`<a class="pcard p-${p.id}" href="#${p.id}"><span class="small" style="opacity:.85">${p.en}</span><h3>${p.name}</h3><p>${p.lead}</p><span class="go">學程介紹 →</span><img class="mas" src="mascot/${p.id}.png" alt="" loading="lazy"></a>`).join('')}</div></div></section>
 <section class="band gray"><div class="wrap">${sh('Exhibition',`線上展｜${CUR} ${EX[CUR].name}`,'<a class="btn" href="#exhibition">進入線上展</a>')}<div class="grid">${W.filter(w=>w.y===CUR).slice(0,4).map(workCard).join('')}</div><p class="sample" style="margin-top:14px">作品、作者與指導老師為示意內容。</p></div></section>
 <section class="band"><div class="wrap">${sh('Latest News','最新資訊','<a class="btn" href="#news">更多消息</a>')}<ul class="news">${N.slice(0,4).map(newsItem).join('')}</ul></div></section>
