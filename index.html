@@ -581,7 +581,7 @@ const BXO=new Set(),RQO=new Set();
 const CARET='<svg class="bxc" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const hintSeen=k=>{try{return localStorage.getItem('xmads-hint-'+k)==='1'}catch(e){return HS.has(k)}},HS=new Set();
 const hintDone=k=>{HS.add(k);try{localStorage.setItem('xmads-hint-'+k,'1')}catch(e){}document.querySelectorAll('[data-hint="'+k+'"]').forEach(x=>x.remove())};
-const HINT=k=>hintSeen(k)||HS.has(k)?'':`<div class="hint" data-hint="${k}" role="status"><span>👆 點類別標題可以展開課程清單，再點一次收合。</span><button type="button" data-hintx="${k}" aria-label="知道了">知道了</button></div>`;
+const HINT=k=>hintSeen(k)||HS.has(k)?'':`<div class="hint" data-hint="${k}" role="status"><span>點類別標題可以展開課程清單，再點一次收合。</span><button type="button" data-hintx="${k}" aria-label="知道了">知道了</button></div>`;
 const plSave=()=>{try{localStorage.setItem('xmads-check',JSON.stringify({CHK,ME}))}catch(e){}};
 const isOpen=(p,c)=>OPEN[p]&&OPEN[p].has(nrm(c.n));
 function plCheck(p,mode){const R=RULES[p],L=[];R.groups.forEach(g=>g.c.forEach(c=>{const v=st(p,c.id);for(let i=0;i<v.d;i++)L.push({c,g,s:'d'});if(mode!=='d')for(let i=0;i<v.s;i++)L.push({c,g,s:'s'})}));
