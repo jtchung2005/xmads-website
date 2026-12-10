@@ -143,10 +143,15 @@ html.mcj,html.mcj *{cursor:none!important}
 .extw{padding-bottom:0!important;padding-top:0!important;background:var(--warm)}
 .extabs{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}.extabs::-webkit-scrollbar{display:none}
 .ext{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:200px;border-radius:18px 18px 0 0;padding:14px 22px 12px;display:grid;gap:2px;opacity:.5;transition:opacity .2s,padding .2s;margin-bottom:-1px}
-.ext:hover{opacity:.8}.ext[aria-selected=true]{opacity:1;padding-top:20px}.ext:focus{outline:none}.ext:focus-visible{box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.ext:hover{opacity:.8}.ext[aria-selected=true]{opacity:1;padding-top:20px}.ext:focus{outline:none}.ext:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .ext b{font-size:clamp(17px,1.8vw,22px);font-weight:800}.ext small{font-size:13px;opacity:.8}.ext .epen{font-size:12px}
 .exprog[role=tabpanel]{padding-top:32px!important}.exprog[role=tabpanel] .eph{display:none}
 @media(max-width:700px){.ext{min-width:160px;padding:12px 14px 10px}}
+.extabs{gap:16px!important;padding:0 16px;margin:0 -16px}
+.ext{position:relative}.ext.ep-design{--tc:#fed867}.ext.ep-art{--tc:#e7684b}.ext.ep-story{--tc:#543d18}
+.ext[aria-selected=true]::before,.ext[aria-selected=true]::after{content:"";position:absolute;bottom:0;width:14px;height:14px;pointer-events:none}
+.ext[aria-selected=true]::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--tc) 14px)}
+.ext[aria-selected=true]::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--tc) 14px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
