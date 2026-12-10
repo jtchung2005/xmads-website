@@ -188,6 +188,11 @@ footer h3{font-size:15px}footer a{display:block;text-decoration:none;color:var(-
 .en{font:800 clamp(44px,7.4vw,88px)/.95 "Open Sans",Archivo,sans-serif;color:var(--acc);letter-spacing:-.01em;text-transform:uppercase;margin:0 0 8px;overflow-wrap:anywhere}
 .sec-h{margin-bottom:32px}.sec-h h2{font-size:clamp(24px,3vw,34px);font-weight:500}
 .page-h{background:var(--warm);border-bottom:0;position:relative;padding-bottom:clamp(48px,6vw,88px);clip-path:ellipse(140% 100% at 50% 0)}.page-h h1{font-weight:700;font-size:clamp(28px,4vw,40px)}
+.sil{position:absolute;z-index:2;display:block}.sil img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transition:opacity .35s,transform .35s}.sil .col{opacity:0;transform:translateY(6px)}.sil:hover .col{opacity:1;transform:none}.sil:hover img:first-child{opacity:0}
+.page-h{overflow:hidden}
+.hero-band>.wrap,.page-h>.wrap{position:relative;z-index:1}
+.page-h .sil{right:5%;bottom:clamp(40px,5vw,70px);width:clamp(140px,20vw,260px);height:clamp(150px,21vw,270px)}
+@media(max-width:900px){.sil{z-index:0;pointer-events:none}.sil .col{display:none}}@media(max-width:600px){.page-h .sil{right:-20px;width:120px;height:130px;opacity:.6}.hero-band .sil{opacity:.6}}
 .hero-band{background:var(--warm);position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px);clip-path:ellipse(150% 100% at 50% 0)}
 .hero h1{color:var(--acc);font-size:clamp(32px,4.6vw,54px);font-weight:900;line-height:1.35;margin-bottom:18px}
 .h1s{display:block;font-size:.62em;white-space:nowrap;margin-bottom:6px;color:var(--ink)}
@@ -307,11 +312,12 @@ const tag=id=>`<span class="tag t-${id}">${PN[id].name}</span>`;
 const workCard=w=>`<a class="card" href="#work-${w.id}"><span class="art">${art(w.id,w.p)}</span><div class="b">${tag(w.p)}<h3>${w.t}</h3><div class="small mut">${w.a}｜${w.m}｜${w.y}</div></div></a>`;
 const EN={'關於我們':'About','學程介紹':'Programs','修讀申請':'Apply','課程資訊':'Courses','修課規劃':'Planner','最新消息':'Latest News','作品列表':'Works','歷屆展覽 Archive':'Archive','師資陣容':'Faculty','聯絡我們':'Contact'};
 const sh=(en,zh,more='')=>`<div class="sec-h"><div><div class="en">${en}</div><h2>${zh}</h2></div>${more}</div>`;
-const head=(t,crumb,lead)=>`<section class="band page-h"><div class="wrap">${crumb?`<div class="crumb">${crumb}</div>`:''}${EN[t]?`<div class="en">${EN[t]}</div>`:''}<h1>${t}</h1>${lead?`<p class="mut" style="font-size:18px">${lead}</p>`:''}</div></section>`;
+const SIL=['design','art','story'];let silN=0;
+const head=(t,crumb,lead)=>`<section class="band page-h">${(k=>`<span class="sil"><img src="mascot/sil-${k}.png" alt=""><img class="col" src="mascot/${k}.png" alt=""></span>`)(SIL[(t.length+silN)%3])}<div class="wrap">${crumb?`<div class="crumb">${crumb}</div>`:''}${EN[t]?`<div class="en">${EN[t]}</div>`:''}<h1>${t}</h1>${lead?`<p class="mut" style="font-size:18px">${lead}</p>`:''}</div></section>`;
 const venn=`<img src="logo.png" alt="X·MADS NYCU 人藝社院創作類跨域學程 識別" width="540" height="540" style="width:100%;max-width:520px;height:auto;display:block;margin-inline:auto;border-radius:24px">`;
 
 const V={};
-V.home=()=>`<section class="band hero-band"><div class="wrap hero"><div><h1><span class="h1s">人藝社院創作類跨域學程</span>離開本科系一步，<br>看見更大的世界！</h1><p class="tagline">Design, Art &amp; Story — beyond your major.</p><div class="chips" style="gap:14px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div><div class="fig">${venn}</div></div></section>
+V.home=()=>`<section class="band hero-band"><span class="sil" style="left:-46px;bottom:-24px;width:200px;height:170px;transform:rotate(8deg)"><img src="mascot/sil-story.png" alt=""><img class="col" src="mascot/story.png" alt=""></span><span class="sil" style="left:43%;top:28px;width:110px;height:160px;transform:rotate(-10deg)"><img src="mascot/sil-art.png" alt=""><img class="col" src="mascot/art.png" alt=""></span><span class="sil" style="right:1%;bottom:46px;width:150px;height:170px;transform:rotate(6deg)"><img src="mascot/sil-design.png" alt=""><img class="col" src="mascot/design.png" alt=""></span><div class="wrap hero"><div><h1><span class="h1s">人藝社院創作類跨域學程</span>離開本科系一步，<br>看見更大的世界！</h1><p class="tagline">Design, Art &amp; Story — beyond your major.</p><div class="chips" style="gap:14px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div><div class="fig">${venn}</div></div></section>
 <section class="band"><div class="wrap">${sh('Programs','三個創作類跨域學程','<a class="btn" href="#programs">學程介紹</a>')}<div class="grid g3">${P.map(p=>`<a class="pcard p-${p.id}" href="#${p.id}"><span class="small" style="opacity:.85">${p.en}</span><h3>${p.name}</h3><p>${p.lead}</p><span class="go">學程介紹 →</span><img class="mas" src="mascot/${p.id}.png" alt="" loading="lazy"></a>`).join('')}</div></div></section>
 <section class="band gray"><div class="wrap">${sh('Exhibition',`線上展｜${CUR} ${EX[CUR].name}`,'<a class="btn" href="#exhibition">進入線上展</a>')}<div class="grid">${W.filter(w=>w.y===CUR).slice(0,4).map(workCard).join('')}</div><p class="sample" style="margin-top:14px">作品、作者與指導老師為示意內容。</p></div></section>
 <section class="band"><div class="wrap">${sh('Latest News','最新資訊','<a class="btn" href="#news">更多消息</a>')}<ul class="news">${N.slice(0,4).map(newsItem).join('')}</ul></div></section>
