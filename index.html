@@ -320,6 +320,7 @@ footer .so{background:transparent!important;border-color:#555!important;color:#f
 .top{box-shadow:0 4px 18px rgba(0,0,0,.06);border-bottom:0!important}
 </style>
 <main id="app" tabindex="-1"><div class="band"><div class="wrap"><h1>人藝社院跨域學程</h1><p class="mut">網站載入中…</p></div></div></main>
+<script>window.addEventListener('error',function(e){var a=document.getElementById('app');if(a&&a.textContent.indexOf('網站載入中')>-1){var p=a.querySelector('p');p.textContent='載入錯誤：'+(e.message||'未知錯誤')+'（第 '+(e.lineno||'?')+' 行，'+navigator.userAgent.replace(/^.*?(OS [\d_]+|Version\/[\d.]+).*$/,'$1')+'）';}});</script>
 
 <style>
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
