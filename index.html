@@ -152,6 +152,12 @@ html.mcj,html.mcj *{cursor:none!important}
 .ext[aria-selected=true]::before,.ext[aria-selected=true]::after{content:"";position:absolute;bottom:0;width:14px;height:14px;pointer-events:none}
 .ext[aria-selected=true]::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--tc) 14px)}
 .ext[aria-selected=true]::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--tc) 14px)}
+.extabs{gap:0!important}
+.ext{opacity:1!important;box-shadow:0 -3px 12px rgba(60,40,10,.18);z-index:1}.ext+.ext{margin-left:-14px}
+.ext:nth-child(1){z-index:3}.ext:nth-child(2){z-index:2}.ext[aria-selected=true]{z-index:5!important;box-shadow:0 -4px 16px rgba(60,40,10,.25)}
+.ext:not([aria-selected=true]){background:color-mix(in srgb,var(--tc) 55%,#fee8cf)!important}.ext:not([aria-selected=true])>*{opacity:.65}.ext:not([aria-selected=true]):hover>*{opacity:.9}
+.ext.ep-story:not([aria-selected=true]){color:#fff!important}
+.extabs{padding-top:16px!important}.ext+.ext{padding-left:36px!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
