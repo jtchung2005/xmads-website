@@ -7,14 +7,14 @@
 <title>X·MADS 人藝社院創作類跨域學程</title>
 <meta name="claude:search" content="X·MADS：大學人文藝術與社會學院三個創作類跨域學程的中文網站原型，包含學程介紹、修讀申請、開課資訊、最新消息、師資與線上展。訪客可以依學程、年度、媒材篩選學生作品，點進作品頁看說明，也能瀏覽歷屆展覽。版面白底，三學程分別以黃、紅、棕代表，綠色為輔色，首頁是四個大圓與 X·MADS 字標。類似系所官網、學程網站、線上畢業展平台。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Open+Sans:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 明亮、自信的學院展場，像一本展覽圖錄
    IDEA: X·MADS 識別的四個大圓，學程彼此交疊
    PICTURE: 首頁大圓構圖＋X·MADS 字標；作品以學程色生成縮圖
    COLOUR and TYPE: 白底，黃＝設計、紅＝藝術、棕＝說故事、綠＝品牌輔色；Archivo 900 字標＋Noto Sans TC
    LAYOUT: 置頂導覽、全寬色帶、卡片格線，手機單欄 */
-:root{color-scheme:light;--bg:#fff;--ink:#1c140a;--mut:#6b5a45;--line:#e8e4de;--soft:#fff;--c1:#fdc723;--c2:#674309;--c3:#de3813;--g:#a8c812;--acc:#c4300f;--blend:multiply}
+:root{color-scheme:light;--bg:#fff;--ink:#1c140a;--mut:#6b5a45;--line:#e8e4de;--soft:#fff;--c1:#fdc723;--c2:#674309;--c3:#de3813;--g:#a8c812;--acc:#d03d16;--blend:multiply;--warm:#f2ece9;--gray:#f8f8f8}
 :root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -24,8 +24,8 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .mut{color:var(--mut)}.small{font-size:14px}.sample{font-size:13px;color:var(--mut)}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:0 28px;border-radius:32px;background:transparent;color:var(--acc);border:1px solid var(--acc);text-decoration:none;cursor:pointer;font:inherit;font-size:17px;font-weight:500;transition:background .2s,color .2s}.btn:hover{background:var(--acc);color:#fff}a.btn::after{content:"";width:34px;height:10px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 10%27%3E%3Cpath d=%27M0 5h32M28 1l4 4-4 4%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 10%27%3E%3Cpath d=%27M0 5h32M28 1l4 4-4 4%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.3%27/%3E%3C/svg%3E") center/contain no-repeat}.btn:disabled{opacity:.5}
+.btn.ghost{color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}td.n{text-align:end;white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
@@ -178,6 +178,28 @@ footer h3{font-size:15px}footer a{display:block;text-decoration:none;color:var(-
 .ck .open{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#eef5c8;color:#4d5f00;white-space:nowrap;flex:none}
 @media(max-width:760px){.pltop{grid-template-columns:1fr}.expbox{position:static}}
 </style>
+<style>
+.en{font:800 clamp(44px,7.4vw,88px)/.95 "Open Sans",Archivo,sans-serif;color:var(--acc);letter-spacing:-.01em;text-transform:uppercase;margin:0 0 8px;overflow-wrap:anywhere}
+.sec-h{margin-bottom:32px}.sec-h h2{font-size:clamp(24px,3vw,34px);font-weight:500}
+.page-h{background:var(--warm);border-bottom:0;position:relative;padding-bottom:clamp(48px,6vw,88px);clip-path:ellipse(140% 100% at 50% 0)}.page-h h1{font-weight:700;font-size:clamp(28px,4vw,40px)}
+.hero-band{background:var(--warm);position:relative;overflow:hidden;padding-bottom:clamp(64px,8vw,120px);clip-path:ellipse(150% 100% at 50% 0)}
+.hero-band .cloud{position:absolute;fill:#fff;pointer-events:none}
+.hero h1{color:var(--acc);font-size:clamp(32px,4.6vw,54px);font-weight:900;line-height:1.35;margin-bottom:18px}
+.h1s{display:block;font-size:.62em;white-space:nowrap;margin-bottom:6px;color:var(--ink)}
+.hero .tagline{font:700 clamp(18px,2vw,24px)/1.3 "Open Sans",sans-serif;color:var(--ink);margin:0 0 28px}
+.hero .wrap,.hero{position:relative;z-index:1}
+.news li{border-top:1px dashed #d7b8a6}.news li:last-child{border-bottom:1px dashed #d7b8a6}
+.news a{grid-template-columns:6.5em auto minmax(0,1fr)!important;align-items:center;gap:20px!important;padding:22px 4px!important}
+.news time{color:var(--acc)!important;font-weight:700;line-height:1.1;text-align:center}.news time b{display:block;font:800 26px/1.1 "Open Sans",sans-serif}.news time small{font:700 15px "Open Sans",sans-serif}
+.ntag{background:var(--acc);color:#fff;border-radius:4px;padding:6px 12px;font-size:15px;font-weight:500;white-space:nowrap}
+.news .ti{font-size:17px}.news a:hover .ti{color:var(--acc)}
+@media(max-width:600px){.news a{grid-template-columns:5em minmax(0,1fr)!important}.news .ntag{grid-column:2;justify-self:start;order:-1}}
+.band.gray{background:var(--gray)}
+.cta{background:var(--warm)!important;color:var(--ink)!important}.cta h2{color:var(--acc)}.cta .btn{background:#fff}
+footer{background:#222!important;color:#fff;border-top:0!important}footer a{color:#cfcfcf!important}footer a:hover{color:#fff!important}footer .mut,footer .sample{color:#a8a8a8!important}footer h3{color:#fff}
+footer .so{background:transparent!important;border-color:#555!important;color:#fff!important}footer .so-ig svg,footer .so-fb svg,footer .so-yt svg{color:#fff}
+.top{box-shadow:0 4px 18px rgba(0,0,0,.06);border-bottom:0!important}
+</style>
 <main id="app" tabindex="-1"><div class="band"><div class="wrap"><h1>人藝社院跨域學程</h1><p class="mut">網站載入中…</p></div></div></main>
 
 <style>
@@ -278,16 +300,18 @@ function art(seed,p,shape){const r=rnd(seed*97+13),c=pal[p];let s=`<svg viewBox=
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const tag=id=>`<span class="tag t-${id}">${PN[id].name}</span>`;
 const workCard=w=>`<a class="card" href="#work-${w.id}"><span class="art">${art(w.id,w.p)}</span><div class="b">${tag(w.p)}<h3>${w.t}</h3><div class="small mut">${w.a}｜${w.m}｜${w.y}</div></div></a>`;
-const head=(t,crumb,lead)=>`<section class="band page-h"><div class="wrap">${crumb?`<div class="crumb">${crumb}</div>`:''}<h1>${t}</h1>${lead?`<p class="mut" style="font-size:18px">${lead}</p>`:''}</div></section>`;
+const EN={'關於我們':'About','學程介紹':'Programs','修讀申請':'Apply','課程資訊':'Courses','修課規劃':'Planner','最新消息':'Latest News','作品列表':'Works','歷屆展覽 Archive':'Archive','師資陣容':'Faculty','聯絡我們':'Contact'};
+const sh=(en,zh,more='')=>`<div class="sec-h"><div><div class="en">${en}</div><h2>${zh}</h2></div>${more}</div>`;
+const head=(t,crumb,lead)=>`<section class="band page-h"><div class="wrap">${crumb?`<div class="crumb">${crumb}</div>`:''}${EN[t]?`<div class="en">${EN[t]}</div>`:''}<h1>${t}</h1>${lead?`<p class="mut" style="font-size:18px">${lead}</p>`:''}</div></section>`;
 const venn=`<img src="logo.png" alt="X·MADS NYCU 人藝社院創作類跨域學程 識別" width="540" height="540" style="width:100%;max-width:520px;height:auto;display:block;margin-inline:auto;border-radius:24px">`;
 
 const V={};
-V.home=()=>`<section class="band"><div class="wrap hero"><div><span class="kicker">X·MADS｜陽明交大 人藝社院創作類跨域學程</span><h1>離開本科系一步，看見更大的世界</h1><p style="font-size:18px">三個創作類跨域學程，讓工程、管理、人文背景的同學都能在畢業前培養第二專長：做設計、說故事、玩藝術與音樂。</p><div class="chips" style="margin-top:20px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div><div class="fig">${venn}</div></div></section>
-<section class="band" style="padding-top:0"><div class="wrap"><div class="grid g3">${P.map(p=>`<a class="pcard p-${p.id}" href="#${p.id}"><span class="small" style="opacity:.85">${p.en}</span><h3>${p.name}</h3><p>${p.lead}</p><span class="go">學程介紹 →</span><img class="mas" src="mascot/${p.id}.png" alt="" loading="lazy"></a>`).join('')}</div></div></section>
-<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="sec-h"><div><span class="kicker">線上展｜當期展覽</span><h2>${CUR} ${EX[CUR].name}</h2><div class="mut">${EX[CUR].sub}</div></div><a class="more" href="#exhibition">進入線上展 →</a></div><div class="grid">${W.filter(w=>w.y===CUR).slice(0,4).map(workCard).join('')}</div><p class="sample" style="margin-top:14px">作品、作者與指導老師為示意內容。</p></div></section>
-<section class="band"><div class="wrap"><div class="sec-h"><h2>最新消息</h2><a class="more" href="#news">全部消息 →</a></div><ul class="news">${N.slice(0,4).map(newsItem).join('')}</ul></div></section>
+V.home=()=>`<section class="band hero-band"><svg class="cloud" style="left:-40px;top:70px;width:260px" viewBox="0 0 260 80" aria-hidden="true"><path d="M20 80a30 30 0 0 1 10-58 38 38 0 0 1 70-8 34 34 0 0 1 58 10 30 30 0 0 1 52 12 26 26 0 0 1 30 44z"/></svg><svg class="cloud" style="right:6%;bottom:90px;width:300px;opacity:.9" viewBox="0 0 260 80" aria-hidden="true"><path d="M20 80a30 30 0 0 1 10-58 38 38 0 0 1 70-8 34 34 0 0 1 58 10 30 30 0 0 1 52 12 26 26 0 0 1 30 44z"/></svg><svg class="cloud" style="left:38%;top:24px;width:150px;opacity:.8" viewBox="0 0 260 80" aria-hidden="true"><path d="M20 80a30 30 0 0 1 10-58 38 38 0 0 1 70-8 34 34 0 0 1 58 10 30 30 0 0 1 52 12 26 26 0 0 1 30 44z"/></svg><div class="wrap hero"><div><h1><span class="h1s">人藝社院創作類跨域學程</span>離開本科系一步，<br>看見更大的世界！</h1><p class="tagline">Design, Art &amp; Story — beyond your major.</p><div class="chips" style="gap:14px"><a class="btn" href="#programs">認識三個學程</a><a class="btn ghost" href="#exhibition">看線上展</a></div></div><div class="fig">${venn}</div></div></section>
+<section class="band"><div class="wrap">${sh('Programs','三個創作類跨域學程','<a class="btn" href="#programs">學程介紹</a>')}<div class="grid g3">${P.map(p=>`<a class="pcard p-${p.id}" href="#${p.id}"><span class="small" style="opacity:.85">${p.en}</span><h3>${p.name}</h3><p>${p.lead}</p><span class="go">學程介紹 →</span><img class="mas" src="mascot/${p.id}.png" alt="" loading="lazy"></a>`).join('')}</div></div></section>
+<section class="band gray"><div class="wrap">${sh('Exhibition',`線上展｜${CUR} ${EX[CUR].name}`,'<a class="btn" href="#exhibition">進入線上展</a>')}<div class="grid">${W.filter(w=>w.y===CUR).slice(0,4).map(workCard).join('')}</div><p class="sample" style="margin-top:14px">作品、作者與指導老師為示意內容。</p></div></section>
+<section class="band"><div class="wrap">${sh('Latest News','最新資訊','<a class="btn" href="#news">更多消息</a>')}<ul class="news">${N.slice(0,4).map(newsItem).join('')}</ul></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2 style="margin:0">想修讀跨域學程？</h2><p style="margin:6px 0 0;opacity:.85">查看申請時程、常見問題，以及學校官方的修讀規定。</p></div><a class="btn" href="#apply">修讀申請說明</a></div></div></section>`;
-const newsItem=n=>`<li><a href="#news-${n.id}"><time datetime="${n.d}">${n.d.replaceAll('-','.')}</time><span><span class="ti">${n.t}</span><span class="chips" style="gap:6px;margin-top:6px"><span class="tag" style="background:#f4f1ec">${n.k}</span>${n.p.map(tag).join('')}</span></span></a></li>`;
+const newsItem=n=>`<li><a href="#news-${n.id}"><time datetime="${n.d}"><small>${n.d.slice(0,4)}</small><b>${n.d.slice(5).replace('-','.')}</b></time><span class="ntag">${n.k}</span><span><span class="ti">${n.t}</span><span class="chips" style="gap:6px;margin-top:6px">${n.p.map(tag).join('')}</span></span></a></li>`;
 
 V.about=()=>head('關於我們','<a href="#home">首頁</a> / 關於我們','X·MADS 是人藝社院創作類跨域學程的共同品牌，統籌三個學程，協助學生在本科系之外，有系統地培養第二專長。')+
 `<section class="band"><div class="wrap"><h2>三學程總覽</h2><div class="scroll"><table class="stack"><thead><tr><th style="width:80px">吉祥物</th><th>學程</th><th>核心關鍵字</th><th>適合誰</th><th>成果形式</th></tr></thead><tbody>
