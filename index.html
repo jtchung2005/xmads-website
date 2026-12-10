@@ -56,6 +56,8 @@ a{color:inherit}p{margin:0 0 1em;max-width:68ch}
 .fb{transform:rotateY(180deg);background:#f7f7f7;color:var(--ink)}.fb h3{margin:0 0 12px;font-size:20px;font-weight:900}
 .fp-design .fb h3{color:#8a6a00}.fp-art .fb h3{color:#b02c0e}.fp-story .fb h3{color:#674309}
 .fb dl{margin:0;display:grid;gap:2px}.fb dt{font-size:13px;color:var(--mut);margin-top:8px}.fb dd{margin:0;font-weight:700}.fb .btn{margin-top:auto;align-self:flex-start}
+.docs{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.note{border:0!important;background:#f7f7f7!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -400,8 +402,10 @@ const prog=id=>{const p=PN[id],tot=p.req.reduce((a,r)=>a+r[2],0),ws=W.filter(w=>
 P.forEach(p=>V[p.id]=()=>prog(p.id));
 
 V.apply=()=>head('修讀申請','<a href="#home">首頁</a> / 修讀申請','申請流程與規定以學校跨域學程官方網站為準，這裡整理時程與常見問題。')+
-`<section class="band"><div class="wrap two"><div><h2>申請時程</h2><ol class="tl"><li><time>12.15 – 01.09</time><br>線上提出修讀申請，需經本系與學程同意</li><li><time>01 月中旬</time><br>學程審核並公告核准名單</li><li><time>02 月</time><br>開學後依學程科目表選課</li><li><time>畢業前</time><br>修畢學分，申請畢業證書加註跨域專長</li></ol><p class="aig">AI 生成示意日期，實際時程依當學期教務處公告</p><a class="btn" href="https://cross.web.nycu.edu.tw/">前往官方申請資訊 ↗</a></div>
-<div><h2>常見問題</h2>${[['哪些學生可以申請？','學士班學生原則上皆可申請，部分學程可能有年級或先修課程限制，請以實施要點為準。'],['可以同時修兩個跨域學程嗎？','依學校跨域學程實施辦法辦理，建議先與導師及學程辦公室討論修課規劃。'],['之前修過的課可以抵免嗎？','已修習且符合學程科目表的課程，可依規定申請認列。'],['沒有藝術或程式基礎也可以嗎？','可以。三個學程都設計了入門必修，第一學期就是從基礎開始。'],['作品一定要參加成果展嗎？','鼓勵參加。參展作品也會收錄在線上展，成為你的作品集。'],['還有問題要找誰？','請來信學程辦公室，或參加每學期的招生說明會暨導生座談。']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>`;
+`<section class="band"><div class="wrap two"><div><h2>申請時程</h2><p class="mut" style="margin:-4px 0 16px">對象：本校大學部學生｜報名時間：115/03/23（一）～ 04/13（一）</p><ol class="tl"><li><time>03/23（一）～ 04/13（一）</time><br>提出申請：由單一入口進入學籍成績管理系統填寫申請資料，列印「跨域學程申請表」簽名後，連同應繳文件送交原系辦公室</li><li><time>04/14（二）～ 05/11（一）</time><br>原系審核、第二專長跨域學程審核</li><li><time>05/15（五）</time><br>公告審查結果</li></ol>
+<h3 style="margin:24px 0 8px;font-size:18px">應繳文件</h3><ul class="docs"><li>跨域學程申請表</li><li>歷年成績單（正本，需含班排名；百分制或 GPA 皆可）</li><li>自傳（A4 一頁以內）</li><li>申請動機（字數不限）</li><li>讀書計畫（字數不限，如修課規劃、證照、交換、升學等）</li><li>其他有利申請文件（作品集、得獎、證照等）</li></ul>
+<p class="note small" style="margin:14px 0">逾期未申請需等下一年度，請留意報名時間。</p><p class="sample">時程取自學校跨域學程官網（115 學年度）。</p><a class="btn" href="https://cross.web.nycu.edu.tw/">前往官方申請資訊</a></div>
+<div><h2>常見問題</h2>${[['哪些學生可以申請？','本校大學部學生皆可申請，部分學程可能有年級或先修課程限制，請以實施要點為準。'],['可以同時修兩個跨域學程嗎？','依學校跨域學程實施辦法辦理，建議先與導師及學程辦公室討論修課規劃。'],['之前修過的課可以抵免嗎？','已修習且符合學程科目表的課程，可依規定申請認列。'],['沒有藝術或程式基礎也可以嗎？','可以。三個學程都設計了入門必修，第一學期就是從基礎開始。'],['作品一定要參加成果展嗎？','鼓勵參加。參展作品也會收錄在線上展，成為你的作品集。'],['還有問題要找誰？','請來信學程辦公室，或參加每學期的招生說明會暨導生座談。']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>`;
 
 let cP='all',cQ='';
 V.courses=()=>head('課程資訊','<a href="#home">首頁</a> / 課程資訊','115A（115 學年度第 1 學期）三個學程的開課一覽，標示課程類別與是否納入通識。')+`<section class="band"><div class="wrap"><div class="filters"><div class="chips" id="cf">${[['all','全部學程'],...P.map(p=>[p.id,p.name])].map(o=>`<button class="chip" data-v="${o[0]}" aria-pressed="${cP===o[0]}">${o[0]!=='all'?`<span class="dot" style="background:${PN[o[0]].c}"></span>`:''}${o[1]}</button>`).join('')}</div><label>搜尋<input id="cq" type="search" value="${esc(cQ)}" placeholder="課程或教師" style="min-height:44px;font:inherit;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line)"></label><a class="more" href="#planner" style="margin-inline-start:auto">用修課規劃工具排排看 →</a></div><div id="clist"></div><p class="sample" style="margin-top:16px">資料來源：X·MADS Instagram「115A 開課一覽」（2026.08.25）。上課時間與教室請查學校課程時間表；若與官網不一致，以跨域學程官網最新公告為準。</p></div></section>`;
